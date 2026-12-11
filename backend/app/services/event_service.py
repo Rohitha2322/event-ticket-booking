@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
-from app.models import Event
+from app.models import Booking, Event
 from app.schemas import EventCreate, EventUpdate
 
 
@@ -17,6 +17,10 @@ class EventNotFoundError(Exception):
     def __init__(self, event_id: int):
         super().__init__(f"Event {event_id} not found")
         self.event_id = event_id
+
+
+class EventHasBookingsError(Exception):
+    pass
 
 
 def to_utc_naive(value: datetime) -> datetime:
@@ -82,6 +86,11 @@ class EventService:
 
     def delete(self, event_id: int) -> None:
         event = self.get(event_id)
+        has_bookings = self.db.scalar(
+            select(Booking.id).where(Booking.event_id == event_id).limit(1)
+        )
+        if has_bookings is not None:
+            raise EventHasBookingsError("Event has bookings and cannot be deleted")
         self.db.delete(event)
         self.db.commit()
 
