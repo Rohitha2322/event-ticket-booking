@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import DateTime, Float, ForeignKey, Integer, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
@@ -39,3 +39,5 @@ class Booking(Base):
     total_price: Mapped[float] = mapped_column(Float)  # price at time of booking
     booked_at: Mapped[datetime] = mapped_column(DateTime)  # UTC
     status: Mapped[str] = mapped_column(String(20), default="confirmed")
+
+    event: Mapped[Event] = relationship()

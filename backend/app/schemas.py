@@ -87,3 +87,14 @@ class BookingResponse(BaseModel):
     total_price: float
     booked_at: datetime
     status: str
+
+    
+
+class AddSeatsRequest(BaseModel):
+    seats: int = Field(ge=1, strict=True)
+
+
+class MyBookingResponse(BookingResponse):
+    """A booking together with its event, for the 'My Bookings' page."""
+
+    event: EventResponse

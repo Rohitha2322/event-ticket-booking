@@ -97,3 +97,4 @@ def test_booking_keeps_price_at_time_of_booking(
 
     stored = db_session.get(Booking, booking["id"])
     assert stored.total_price == 1000
+    
