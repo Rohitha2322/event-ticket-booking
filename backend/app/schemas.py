@@ -70,3 +70,20 @@ class EventUpdate(BaseModel):
     date_time: datetime | None = None
     ticket_price: float | None = Field(default=None, ge=0)
     seats_available: int | None = Field(default=None, ge=0)
+
+    
+
+class BookingRequest(BaseModel):
+    # strict=True: 2.5 or "2" are rejected; only a real whole number is allowed
+    tickets: int = Field(ge=1, strict=True)
+
+
+class BookingResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    event_id: int
+    tickets: int
+    total_price: float
+    booked_at: datetime
+    status: str
