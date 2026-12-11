@@ -57,3 +57,16 @@ class EventResponse(BaseModel):
     date_time: datetime
     ticket_price: float
     seats_available: int
+
+    
+
+class EventUpdate(BaseModel):
+    """All fields optional: the admin sends only what changes."""
+
+    event_code: str | None = Field(default=None, min_length=1, max_length=50)
+    name: str | None = Field(default=None, min_length=1, max_length=200)
+    venue: str | None = Field(default=None, min_length=1, max_length=200)
+    category: EventCategory | None = None
+    date_time: datetime | None = None
+    ticket_price: float | None = Field(default=None, ge=0)
+    seats_available: int | None = Field(default=None, ge=0)

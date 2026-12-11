@@ -4,13 +4,19 @@ from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
 from app.models import Event
-from app.schemas import EventCreate
+from app.schemas import EventCreate, EventUpdate
 
 
 class DuplicateEventCodeError(Exception):
     def __init__(self, event_code: str):
         super().__init__(f"Event code '{event_code}' already exists")
         self.event_code = event_code
+
+
+class EventNotFoundError(Exception):
+    def __init__(self, event_id: int):
+        super().__init__(f"Event {event_id} not found")
+        self.event_id = event_id
 
 
 def to_utc_naive(value: datetime) -> datetime:
@@ -45,6 +51,39 @@ class EventService:
         self.db.commit()
         self.db.refresh(event)
         return event
+
+    def get(self, event_id: int) -> Event:
+        event = self.db.get(Event, event_id)
+        if event is None:
+            raise EventNotFoundError(event_id)
+        return event
+
+    def update(self, event_id: int, data: EventUpdate) -> Event:
+        event = self.get(event_id)
+        changes = {
+            field: value
+            for field, value in data.model_dump(exclude_unset=True).items()
+            if value is not None
+        }
+
+        new_code = changes.get("event_code")
+        if new_code and new_code != event.event_code and self._find_by_code(new_code):
+            raise DuplicateEventCodeError(new_code)
+        if "category" in changes:
+            changes["category"] = changes["category"].value
+        if "date_time" in changes:
+            changes["date_time"] = to_utc_naive(changes["date_time"])
+
+        for field, value in changes.items():
+            setattr(event, field, value)
+        self.db.commit()
+        self.db.refresh(event)
+        return event
+
+    def delete(self, event_id: int) -> None:
+        event = self.get(event_id)
+        self.db.delete(event)
+        self.db.commit()
 
     def list_upcoming(self) -> list[Event]:
         return list(self.db.scalars(self._upcoming_events_query()))
