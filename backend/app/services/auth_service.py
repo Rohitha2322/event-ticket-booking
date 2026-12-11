@@ -2,11 +2,15 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import User
-from app.security import hash_password
+from app.security import create_access_token, hash_password, verify_password
 
 
 class EmailAlreadyRegisteredError(Exception):
     """Raised when someone registers with an email that already exists."""
+
+
+class InvalidCredentialsError(Exception):
+    """Raised when the email or password is wrong."""
 
 
 class AuthService:
@@ -28,6 +32,12 @@ class AuthService:
         self.db.commit()
         self.db.refresh(user)
         return user
+
+    def login(self, email: str, password: str) -> str:
+        user = self._find_by_email(email.lower())
+        if user is None or not verify_password(password, user.password_hash):
+            raise InvalidCredentialsError()
+        return create_access_token(user.id, user.role)
 
     def _find_by_email(self, email: str) -> User | None:
         return self.db.scalar(select(User).where(User.email == email))
