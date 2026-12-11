@@ -90,3 +90,18 @@ def test_delete_missing_event_returns_404(client, admin_headers):
     response = client.delete("/api/events/9999", headers=admin_headers)
 
     assert response.status_code == 404
+
+    
+
+def test_event_with_bookings_cannot_be_deleted(
+    client, admin_headers, user_headers, create_event
+):
+    event = create_event()
+    client.post(
+        f"/api/events/{event['id']}/book", json={"tickets": 1}, headers=user_headers
+    )
+
+    response = client.delete(f"/api/events/{event['id']}", headers=admin_headers)
+
+    assert response.status_code == 409
+    assert "booking" in response.json()["detail"].lower()
