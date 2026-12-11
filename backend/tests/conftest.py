@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta, timezone
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -61,3 +63,28 @@ def admin_headers(db_session):
 @pytest.fixture
 def user_headers(db_session):
     return _auth_headers(_create_user(db_session, "user@example.com", "user"))
+
+
+def days_from_now(days: int) -> str:
+    return (datetime.now(timezone.utc) + timedelta(days=days)).isoformat()
+
+
+@pytest.fixture
+def create_event(client, admin_headers):
+    """Creates an event through the API as admin and returns its JSON."""
+    def _create(**overrides):
+        payload = {
+            "event_code": "CONC-001",
+            "name": "Rock Night",
+            "venue": "Hyderabad Arena",
+            "category": "concert",
+            "date_time": days_from_now(10),
+            "ticket_price": 500.0,
+            "seats_available": 100,
+        }
+        payload.update(overrides)
+        response = client.post("/api/events", json=payload, headers=admin_headers)
+        assert response.status_code == 201, response.text
+        return response.json()
+
+    return _create
