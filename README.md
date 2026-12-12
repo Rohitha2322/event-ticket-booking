@@ -18,6 +18,7 @@ Admins can create, edit and delete events and add seats.
 | Backend tests | pytest, pytest-cov |
 | Frontend | React (Vite), Tailwind CSS, React Router |
 | Frontend tests | Vitest, React Testing Library |
+| CI | GitHub Actions |
 
 I chose Python for the backend because it is the language I already know.
 
@@ -106,6 +107,9 @@ npm test
 ```
 
 ## Test report
+
+Tests also run automatically on every push with GitHub Actions
+([workflow](.github/workflows/ci.yml)): backend tests with coverage, frontend tests and the production build.
 
 | Suite | Result |
 |---|---|
@@ -213,7 +217,7 @@ I did not use any other AI tool.
 - Chose Python for the backend because it is the language I know.
 - Ran all tests, checked the app in the browser, fixed my own mistakes (wrong folders,
   files not saved) and took the screenshots.
-- Decided to use fake test data and not my real email or password in the public repository.
+- Decided to use fake test data and not my real email or password in  the public repository.
 - Asked for a gender-coloured seat-selection feature; Claude advised that it was outside the
   assessment and too big for the time, so I moved it to "Future improvements".
 
@@ -236,7 +240,7 @@ file in this project.
 - Seat-level selection (choosing specific seats) instead of only a ticket count
 - Pagination for long event lists
 - Database migrations (Alembic) instead of creating tables on start-up
-- Deployment with a CI/CD pipeline (GitHub Actions running both test suites)
+- Deployment of a live version
 - Rate limiting on login
 
 ## AI chat history
