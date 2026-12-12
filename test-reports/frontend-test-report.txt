@@ -1,0 +1,14 @@
+
+> frontend@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/ROHITHA/event-ticket-booking/frontend[39m
+
+ [32m✓[39m src/utils/eventStatus.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 18:22:12
+[2m   Duration [22m 3.27s[2m (environment 77%, setup 21%, transform 1%)[22m
+

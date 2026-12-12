@@ -1,0 +1,99 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ROHITHA\event-ticket-booking\backend\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\ROHITHA\event-ticket-booking\backend
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 62 items
+
+tests/test_auth_login.py::test_login_returns_token_for_valid_credentials PASSED [  1%]
+tests/test_auth_login.py::test_login_rejects_wrong_password PASSED       [  3%]
+tests/test_auth_login.py::test_login_rejects_unknown_email PASSED        [  4%]
+tests/test_auth_register.py::test_register_creates_user_and_returns_201 PASSED [  6%]
+tests/test_auth_register.py::test_register_stores_hashed_password_not_plain_text PASSED [  8%]
+tests/test_auth_register.py::test_register_rejects_duplicate_email PASSED [  9%]
+tests/test_auth_register.py::test_register_rejects_invalid_email PASSED  [ 11%]
+tests/test_auth_register.py::test_register_rejects_short_password PASSED [ 12%]
+tests/test_bookings_book.py::test_user_can_book_tickets PASSED           [ 14%]
+tests/test_bookings_book.py::test_booking_requires_login PASSED          [ 16%]
+tests/test_bookings_book.py::test_booking_rejects_invalid_ticket_count_and_keeps_seats[0] PASSED [ 17%]
+tests/test_bookings_book.py::test_booking_rejects_invalid_ticket_count_and_keeps_seats[-1] PASSED [ 19%]
+tests/test_bookings_book.py::test_booking_rejects_invalid_ticket_count_and_keeps_seats[2.5] PASSED [ 20%]
+tests/test_bookings_book.py::test_booking_rejects_invalid_ticket_count_and_keeps_seats[two] PASSED [ 22%]
+tests/test_bookings_book.py::test_booking_rejects_more_tickets_than_available_and_keeps_seats PASSED [ 24%]
+tests/test_bookings_book.py::test_booking_all_remaining_seats_is_allowed PASSED [ 25%]
+tests/test_bookings_book.py::test_cannot_book_an_event_that_already_started PASSED [ 27%]
+tests/test_bookings_book.py::test_booking_missing_event_returns_404 PASSED [ 29%]
+tests/test_bookings_book.py::test_booking_keeps_price_at_time_of_booking PASSED [ 30%]
+tests/test_bookings_manage.py::test_admin_can_add_seats PASSED           [ 32%]
+tests/test_bookings_manage.py::test_regular_user_cannot_add_seats PASSED [ 33%]
+tests/test_bookings_manage.py::test_add_seats_rejects_invalid_numbers[0] PASSED [ 35%]
+tests/test_bookings_manage.py::test_add_seats_rejects_invalid_numbers[-5] PASSED [ 37%]
+tests/test_bookings_manage.py::test_add_seats_rejects_invalid_numbers[2.5] PASSED [ 38%]
+tests/test_bookings_manage.py::test_add_seats_rejects_invalid_numbers[ten] PASSED [ 40%]
+tests/test_bookings_manage.py::test_add_seats_to_missing_event_returns_404 PASSED [ 41%]
+tests/test_bookings_manage.py::test_my_bookings_requires_login PASSED    [ 43%]
+tests/test_bookings_manage.py::test_my_bookings_shows_only_my_bookings_with_event_details PASSED [ 45%]
+tests/test_bookings_manage.py::test_user_can_cancel_own_booking_and_seats_return PASSED [ 46%]
+tests/test_bookings_manage.py::test_user_cannot_cancel_someone_elses_booking PASSED [ 48%]
+tests/test_bookings_manage.py::test_booking_cannot_be_cancelled_twice PASSED [ 50%]
+tests/test_bookings_manage.py::test_cannot_cancel_after_event_started PASSED [ 51%]
+tests/test_bookings_manage.py::test_cancel_missing_booking_returns_404 PASSED [ 53%]
+tests/test_events_create.py::test_admin_can_create_event PASSED          [ 54%]
+tests/test_events_create.py::test_create_event_requires_login PASSED     [ 56%]
+tests/test_events_create.py::test_regular_user_cannot_create_event PASSED [ 58%]
+tests/test_events_create.py::test_create_event_rejects_duplicate_event_code PASSED [ 59%]
+tests/test_events_create.py::test_create_event_rejects_unknown_category PASSED [ 61%]
+tests/test_events_create.py::test_create_event_rejects_negative_price PASSED [ 62%]
+tests/test_events_create.py::test_create_event_rejects_negative_seats PASSED [ 64%]
+tests/test_events_list.py::test_list_events_requires_login PASSED        [ 66%]
+tests/test_events_list.py::test_list_events_returns_only_upcoming_events PASSED [ 67%]
+tests/test_events_list.py::test_list_events_sorted_by_soonest_first PASSED [ 69%]
+tests/test_events_list.py::test_search_requires_login PASSED             [ 70%]
+tests/test_events_list.py::test_search_by_name_is_case_insensitive_and_partial PASSED [ 72%]
+tests/test_events_list.py::test_search_by_venue PASSED                   [ 74%]
+tests/test_events_list.py::test_search_by_category PASSED                [ 75%]
+tests/test_events_list.py::test_search_by_date_range PASSED              [ 77%]
+tests/test_events_list.py::test_search_by_price_range PASSED             [ 79%]
+tests/test_events_list.py::test_search_combines_filters PASSED           [ 80%]
+tests/test_events_list.py::test_search_rejects_unknown_category PASSED   [ 82%]
+tests/test_events_update_delete.py::test_admin_can_update_event PASSED   [ 83%]
+tests/test_events_update_delete.py::test_update_event_rejects_code_used_by_another_event PASSED [ 85%]
+tests/test_events_update_delete.py::test_update_event_allows_keeping_its_own_code PASSED [ 87%]
+tests/test_events_update_delete.py::test_regular_user_cannot_update_event PASSED [ 88%]
+tests/test_events_update_delete.py::test_update_missing_event_returns_404 PASSED [ 90%]
+tests/test_events_update_delete.py::test_update_event_rejects_negative_seats PASSED [ 91%]
+tests/test_events_update_delete.py::test_admin_can_delete_event PASSED   [ 93%]
+tests/test_events_update_delete.py::test_regular_user_cannot_delete_event PASSED [ 95%]
+tests/test_events_update_delete.py::test_delete_missing_event_returns_404 PASSED [ 96%]
+tests/test_events_update_delete.py::test_event_with_bookings_cannot_be_deleted PASSED [ 98%]
+tests/test_health.py::test_health_check_returns_ok PASSED                [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\ROHITHA\event-ticket-booking\backend\venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.9-final-0 _______________
+
+Name                              Stmts   Miss  Cover   Missing
+---------------------------------------------------------------
+app\__init__.py                       0      0   100%
+app\database.py                      13      4    69%   19-23
+app\dependencies.py                  25      3    88%   28-29, 33
+app\main.py                          16      0   100%
+app\models.py                        31      0   100%
+app\routers\__init__.py               0      0   100%
+app\routers\auth.py                  19      0   100%
+app\routers\bookings.py              36      0   100%
+app\routers\events.py                38      0   100%
+app\schemas.py                       64      0   100%
+app\security.py                      17      0   100%
+app\services\__init__.py              0      0   100%
+app\services\auth_service.py         25      0   100%
+app\services\booking_service.py      62      4    94%   86-87, 125-126
+app\services\event_service.py        82      2    98%   29, 77
+---------------------------------------------------------------
+TOTAL                               428     13    97%
+======================= 62 passed, 1 warning in 33.47s ========================
